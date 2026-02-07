@@ -10,7 +10,7 @@ import (
 
 func main() {
 	scanner := bufio.NewScanner(os.Stdin)
-
+	fmt.Println("Welcome to the Pokedex!")
 	for {
 		fmt.Print("Pokedox > ")
 		scanner.Scan()
@@ -20,6 +20,13 @@ func main() {
 
 		firstWord := wordSlice[0]
 
-		fmt.Printf("Your command was: <%s>\n", firstWord)
+		command, ok := utils.Commands[firstWord]
+
+		if !ok {
+			fmt.Println("Unknown command")
+			continue
+		}
+
+		command.CallBackFn()
 	}
 }

@@ -2,6 +2,7 @@ package utils
 
 import (
 	"fmt"
+	"math/rand/v2"
 	"os"
 
 	"araj.com/pokdeoxcli/api"
@@ -89,6 +90,23 @@ func commandExplore(config *config.ConfigStruct, location string) error {
 func commandCatch(config *config.ConfigStruct, name string) error {
 
 	fmt.Printf("Throwing a Pokeball at %s... \n", name)
+
+	pokemon, err := api.GetPokemonInfo(name)
+
+	if err != nil {
+		return err
+	}
+
+	chance := 1.0 / (1.0 + float32(pokemon.BaseExperience)*0.5)
+	roll := rand.Float32()
+
+	if roll < chance {
+		fmt.Printf("%s was caught!\n", name)
+		cachedPokemons[name] = pokemon
+	} else {
+		fmt.Printf("%s escaped!", name)
+	}
+
 	return nil
 }
 

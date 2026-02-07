@@ -9,7 +9,7 @@ import (
 	"araj.com/pokdeoxcli/config"
 )
 
-var cachedPokemons map[string]api.Pokemon
+var cachedPokemons = make(map[string]api.Pokemon)
 
 type CliCommands struct {
 	Name        string
@@ -97,14 +97,14 @@ func commandCatch(config *config.ConfigStruct, name string) error {
 		return err
 	}
 
-	chance := 1.0 / (1.0 + float32(pokemon.BaseExperience)*0.5)
+	chance := 1.0 / (1.0 + float32(pokemon.BaseExperience)*0.001)
 	roll := rand.Float32()
 
 	if roll < chance {
 		fmt.Printf("%s was caught!\n", name)
 		cachedPokemons[name] = pokemon
 	} else {
-		fmt.Printf("%s escaped!", name)
+		fmt.Printf("%s escaped\n!", name)
 	}
 
 	return nil

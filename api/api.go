@@ -44,3 +44,9 @@ func GetPokemonLocations(url string) (PokemomMapResponse, error) {
 
 	return payload, nil
 }
+
+func getPokemonLocation(locationName string) error {
+	// urlToRequest := fmt.Sprintf("https://pokeapi.co/api/v2/location-area/%s/", locationName)
+
+	return nil
+}

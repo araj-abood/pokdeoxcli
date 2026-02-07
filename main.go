@@ -28,6 +28,10 @@ func main() {
 			continue
 		}
 
-		command.CallBackFn(config.Config)
+		err := command.CallBackFn(config.Config)
+
+		if err != nil {
+			fmt.Printf("%v", err)
+		}
 	}
 }

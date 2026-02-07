@@ -1,9 +1,11 @@
 package config
 
 type ConfigStruct struct {
-	CurrentPage int
+	NextPage     string
+	PreviousPage string
 }
 
 var Config = &ConfigStruct{
-	CurrentPage: 1,
+	NextPage:     "",
+	PreviousPage: "",
 }

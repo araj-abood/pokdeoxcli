@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"os"
 
+	"araj.com/pokdeoxcli/api"
 	"araj.com/pokdeoxcli/config"
 )
 
@@ -36,7 +37,33 @@ func commandHelp(config *config.ConfigStruct) error {
 }
 
 func commandMap(config *config.ConfigStruct) error {
-	config.CurrentPage += 1
+	data, err := api.GetPokemonLocations(config.NextPage)
+	if err != nil {
+		return err
+	}
+
+	for _, location := range data.Results {
+		fmt.Printf("%s\n", location.Name)
+	}
+
+	config.PreviousPage = data.Previous
+	config.NextPage = data.Next
+
+	return nil
+}
+
+func commandMapB(config *config.ConfigStruct) error {
+	data, err := api.GetPokemonLocations(config.PreviousPage)
+	if err != nil {
+		return err
+	}
+
+	for _, location := range data.Results {
+		fmt.Printf("%s\n", location.Name)
+	}
+
+	config.PreviousPage = data.Previous
+	config.NextPage = data.Next
 
 	return nil
 }
@@ -60,6 +87,6 @@ var Commands = map[string]CliCommands{
 	"mapb": {
 		Name:        "mapb",
 		Description: commandNameAndDescription["mapb"],
-		CallBackFn:  commandMap,
+		CallBackFn:  commandMapB,
 	},
 }

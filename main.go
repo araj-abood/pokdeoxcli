@@ -36,7 +36,7 @@ func main() {
 		err := command.CallBackFn(config.Config, secondArgumnet)
 
 		if err != nil {
-			fmt.Printf("%v", err)
+			fmt.Printf("%v\n", err)
 		}
 	}
 }

@@ -24,6 +24,8 @@ var commandNameAndDescription = map[string]string{
 	"mapb":    "retrieves the previous page",
 	"explore": "explore -location Explores a particular location",
 	"catch":   "catch --name catches a pokemon",
+	"inspect": "inspet --name inspects a catch pokemon",
+	"pokdeox": "print all catched pokemons",
 }
 
 func commandExit(config *config.ConfigStruct, firstArg string) error {
@@ -110,6 +112,36 @@ func commandCatch(config *config.ConfigStruct, name string) error {
 	return nil
 }
 
+func commandInspect(config *config.ConfigStruct, name string) error {
+	pokemon, ok := cachedPokemons[name]
+	if !ok {
+		return fmt.Errorf("No pokemon catched called %s", name)
+	}
+
+	fmt.Printf("Name: %s\n", pokemon.Name)
+	fmt.Printf("Height: %v\n", pokemon.Height)
+	fmt.Printf("Weight: %v\n", pokemon.Weight)
+	fmt.Println("Stats:")
+
+	for _, stat := range pokemon.Stats {
+		fmt.Printf("  -%s: %v\n", stat.Stat.Name, stat.BaseStat)
+	}
+	fmt.Println("Types:")
+	for _, pokemonType := range pokemon.Types {
+		fmt.Printf("  -%s\n", pokemonType.Type.Name)
+	}
+	return nil
+}
+
+func commandPokdeox(config *config.ConfigStruct, name string) error {
+
+	for key := range cachedPokemons {
+		fmt.Printf("%s\n", key)
+	}
+
+	return nil
+}
+
 var Commands = map[string]CliCommands{
 	"exit": {
 		Name:        "exit",
@@ -140,5 +172,15 @@ var Commands = map[string]CliCommands{
 		Name:        "catch",
 		Description: commandNameAndDescription["catch"],
 		CallBackFn:  commandCatch,
+	},
+	"inspect": {
+		Name:        "inspect",
+		Description: commandNameAndDescription["inspect"],
+		CallBackFn:  commandInspect,
+	},
+	"pokdeox": {
+		Name:        "pokdeox",
+		Description: commandNameAndDescription["pokdeox"],
+		CallBackFn:  commandPokdeox,
 	},
 }

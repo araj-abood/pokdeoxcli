@@ -20,6 +20,7 @@ func main() {
 		wordSlice := utils.CleanInput(text)
 
 		firstWord := wordSlice[0]
+		secondArgumnet := ""
 
 		command, ok := utils.Commands[firstWord]
 
@@ -28,7 +29,11 @@ func main() {
 			continue
 		}
 
-		err := command.CallBackFn(config.Config)
+		if len(wordSlice) > 1 {
+			secondArgumnet = wordSlice[1]
+		}
+
+		err := command.CallBackFn(config.Config, secondArgumnet)
 
 		if err != nil {
 			fmt.Printf("%v", err)

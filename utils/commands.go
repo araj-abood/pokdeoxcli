@@ -75,8 +75,9 @@ func commandExplore(config *config.ConfigStruct, location string) error {
 		return err
 	}
 
+	fmt.Print("Found Pokemon:\n")
 	for _, pokemon := range data.PokemonEncounters {
-		fmt.Printf("%s\n", pokemon.Pokemon.Name)
+		fmt.Printf("- %s\n", pokemon.Pokemon.Name)
 	}
 
 	return nil

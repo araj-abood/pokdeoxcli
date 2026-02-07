@@ -17,5 +17,5 @@ func CleanInput(text string) []string {
 		return []string{}
 	}
 
-	return strings.Split(removedExtraSpaces, " ")
+	return strings.Split(strings.ToLower(removedExtraSpaces), " ")
 }

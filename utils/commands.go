@@ -8,6 +8,8 @@ import (
 	"araj.com/pokdeoxcli/config"
 )
 
+var cachedPokemons map[string]api.Pokemon
+
 type CliCommands struct {
 	Name        string
 	Description string

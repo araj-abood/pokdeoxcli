@@ -20,6 +20,7 @@ var commandNameAndDescription = map[string]string{
 	"map":     "retrieves 20 locations in pokemon",
 	"mapb":    "retrieves the previous page",
 	"explore": "explore -location Explores a particular location",
+	"catch":   "catch --name catches a pokemon",
 }
 
 func commandExit(config *config.ConfigStruct, firstArg string) error {
@@ -83,6 +84,12 @@ func commandExplore(config *config.ConfigStruct, location string) error {
 	return nil
 }
 
+func commandCatch(config *config.ConfigStruct, name string) error {
+
+	fmt.Printf("Throwing a Pokeball at %s... \n", name)
+	return nil
+}
+
 var Commands = map[string]CliCommands{
 	"exit": {
 		Name:        "exit",
@@ -108,5 +115,10 @@ var Commands = map[string]CliCommands{
 		Name:        "explore",
 		Description: commandNameAndDescription["explore"],
 		CallBackFn:  commandExplore,
+	},
+	"catch": {
+		Name:        "catch",
+		Description: commandNameAndDescription["catch"],
+		CallBackFn:  commandCatch,
 	},
 }

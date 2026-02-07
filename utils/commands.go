@@ -3,12 +3,14 @@ package utils
 import (
 	"fmt"
 	"os"
+
+	"araj.com/pokdeoxcli/config"
 )
 
 type CliCommands struct {
 	Name        string
 	Description string
-	CallBackFn  func() error
+	CallBackFn  func(config *config.ConfigStruct) error
 }
 
 var commandNameAndDescription = map[string]string{
@@ -16,14 +18,14 @@ var commandNameAndDescription = map[string]string{
 	"help": "Displays a help message",
 }
 
-func commandExit() error {
+func commandExit(config *config.ConfigStruct) error {
 	fmt.Println("Closing the Pokedex... Goodbye! ")
 	os.Exit(0)
 
 	return nil
 }
 
-func commandHelp() error {
+func commandHelp(config *config.ConfigStruct) error {
 	fmt.Print("Usage: \n\n")
 	for commandName, commandDescription := range commandNameAndDescription {
 		fmt.Printf("%s: %s\n", commandName, commandDescription)

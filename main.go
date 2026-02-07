@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 
+	"araj.com/pokdeoxcli/config"
 	"araj.com/pokdeoxcli/utils"
 )
 
@@ -27,6 +28,6 @@ func main() {
 			continue
 		}
 
-		command.CallBackFn()
+		command.CallBackFn(config.Config)
 	}
 }

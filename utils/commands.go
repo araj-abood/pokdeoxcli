@@ -16,6 +16,8 @@ type CliCommands struct {
 var commandNameAndDescription = map[string]string{
 	"exit": "Exit the Pokedex",
 	"help": "Displays a help message",
+	"map":  "retrieves 20 locations in pokemon",
+	"mapb": "retrieves the previous page",
 }
 
 func commandExit(config *config.ConfigStruct) error {
@@ -33,6 +35,12 @@ func commandHelp(config *config.ConfigStruct) error {
 	return nil
 }
 
+func commandMap(config *config.ConfigStruct) error {
+	config.CurrentPage += 1
+
+	return nil
+}
+
 var Commands = map[string]CliCommands{
 	"exit": {
 		Name:        "exit",
@@ -43,5 +51,15 @@ var Commands = map[string]CliCommands{
 		Name:        "help",
 		Description: commandNameAndDescription["help"],
 		CallBackFn:  commandHelp,
+	},
+	"map": {
+		Name:        "map",
+		Description: commandNameAndDescription["map"],
+		CallBackFn:  commandMap,
+	},
+	"mapb": {
+		Name:        "mapb",
+		Description: commandNameAndDescription["mapb"],
+		CallBackFn:  commandMap,
 	},
 }

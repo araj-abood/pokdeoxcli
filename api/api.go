@@ -16,7 +16,7 @@ type PokemomMapResponse struct {
 }
 
 func GetPokemonLocations(url string) (PokemomMapResponse, error) {
-	urlToRequest := "https://pokeapi.co/api/v2/location-areac"
+	urlToRequest := "https://pokeapi.co/api/v2/location-area"
 
 	if len(url) > 0 {
 		urlToRequest = url

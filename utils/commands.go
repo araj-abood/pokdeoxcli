@@ -11,7 +11,7 @@ import (
 type CliCommands struct {
 	Name        string
 	Description string
-	CallBackFn  func(config *config.ConfigStruct) error
+	CallBackFn  func(config *config.ConfigStruct, firstArg string) error
 }
 
 var commandNameAndDescription = map[string]string{
@@ -22,14 +22,14 @@ var commandNameAndDescription = map[string]string{
 	"explore": "explore -location Explores a particular location",
 }
 
-func commandExit(config *config.ConfigStruct) error {
+func commandExit(config *config.ConfigStruct, firstArg string) error {
 	fmt.Println("Closing the Pokedex... Goodbye! ")
 	os.Exit(0)
 
 	return nil
 }
 
-func commandHelp(config *config.ConfigStruct) error {
+func commandHelp(config *config.ConfigStruct, firstArg string) error {
 	fmt.Print("Usage: \n\n")
 	for commandName, commandDescription := range commandNameAndDescription {
 		fmt.Printf("%s: %s\n", commandName, commandDescription)
@@ -37,7 +37,7 @@ func commandHelp(config *config.ConfigStruct) error {
 	return nil
 }
 
-func commandMap(config *config.ConfigStruct) error {
+func commandMap(config *config.ConfigStruct, firstArg string) error {
 	data, err := api.GetPokemonLocations(config.NextPage)
 	if err != nil {
 		return err
@@ -53,7 +53,7 @@ func commandMap(config *config.ConfigStruct) error {
 	return nil
 }
 
-func commandMapB(config *config.ConfigStruct) error {
+func commandMapB(config *config.ConfigStruct, firstArg string) error {
 	data, err := api.GetPokemonLocations(config.PreviousPage)
 	if err != nil {
 		return err
@@ -69,7 +69,16 @@ func commandMapB(config *config.ConfigStruct) error {
 	return nil
 }
 
-func commandExplore(config config.ConfigStruct, location string) error {
+func commandExplore(config *config.ConfigStruct, location string) error {
+	data, err := api.GetPokemonLocation(location)
+	if err != nil {
+		return err
+	}
+
+	for _, pokemon := range data.PokemonEncounters {
+		fmt.Printf("%s\n", pokemon.Pokemon.Name)
+	}
+
 	return nil
 }
 
@@ -93,5 +102,10 @@ var Commands = map[string]CliCommands{
 		Name:        "mapb",
 		Description: commandNameAndDescription["mapb"],
 		CallBackFn:  commandMapB,
+	},
+	"explore": {
+		Name:        "explore",
+		Description: commandNameAndDescription["explore"],
+		CallBackFn:  commandExplore,
 	},
 }
